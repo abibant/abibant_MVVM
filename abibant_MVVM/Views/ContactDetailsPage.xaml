@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="abibant_MVVM.Views.ContactDetailsPage"
+             Title="Contact Details">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label Text="Name" FontAttributes="Bold" />
+            <Entry Text="{Binding Name}" IsEnabled="{Binding IsEditing}" />
+            <Label Text="{Binding NameError}" TextColor="Red" FontSize="12" />
+
+            <Label Text="Email" FontAttributes="Bold" />
+            <Entry Text="{Binding Email}" Keyboard="Email" IsEnabled="{Binding IsEditing}" />
+            <Label Text="{Binding EmailError}" TextColor="Red" FontSize="12" />
+
+            <Label Text="Phone" FontAttributes="Bold" />
+            <Entry Text="{Binding Phone}" Keyboard="Telephone" IsEnabled="{Binding IsEditing}" />
+            <Label Text="{Binding PhoneError}" TextColor="Red" FontSize="12" />
+
+            <Label Text="Description" FontAttributes="Bold" />
+            <Editor Text="{Binding Description}" AutoSize="TextChanges" HeightRequest="120" IsEnabled="{Binding IsEditing}" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Back" Clicked="BackButton_Clicked" />
+                <Button Text="Edit" Command="{Binding EditCommand}" />
+                <Button Text="Save" Command="{Binding SaveCommand}" IsEnabled="{Binding IsEditing}" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

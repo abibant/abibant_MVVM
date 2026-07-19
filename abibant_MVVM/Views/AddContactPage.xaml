@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="abibant_MVVM.Views.AddContactPage"
+             Title="Add Contact">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label Text="Name *" FontAttributes="Bold" />
+            <Entry Placeholder="Contact Name" Text="{Binding Name}" />
+            <Label Text="{Binding NameError}" TextColor="Red" FontSize="12" />
+
+            <Label Text="Email *" FontAttributes="Bold" />
+            <Entry Placeholder="Contact Email" Text="{Binding Email}" Keyboard="Email" />
+            <Label Text="{Binding EmailError}" TextColor="Red" FontSize="12" />
+
+            <Label Text="Phone" FontAttributes="Bold" />
+            <Entry Placeholder="Contact Phone" Text="{Binding Phone}" Keyboard="Telephone" />
+            <Label Text="{Binding PhoneError}" TextColor="Red" FontSize="12" />
+
+            <Label Text="Description" FontAttributes="Bold" />
+            <Editor Placeholder="Contact Description" Text="{Binding Description}" AutoSize="TextChanges" HeightRequest="100" />
+
+            <Button Text="Save Contact" Command="{Binding SaveCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
