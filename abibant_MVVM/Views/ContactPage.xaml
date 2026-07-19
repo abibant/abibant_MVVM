@@ -11,7 +11,12 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Frame BorderColor="LightGray" CornerRadius="5" Padding="10" Margin="5">
-                        <VerticalStackLayout>
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer 
+                                Tapped="Contact_Tapped" 
+                                CommandParameter="{Binding .}" />
+                        </Frame.GestureRecognizers>
+                        <VerticalStackLayout InputTransparent="True">
                             <Label Text="{Binding Name}" FontAttributes="Bold" />
                             <Label Text="{Binding Email}" />
                         </VerticalStackLayout>

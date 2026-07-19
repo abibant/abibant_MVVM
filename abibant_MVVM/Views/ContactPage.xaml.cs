@@ -19,6 +19,15 @@ public partial class ContactPage : ContentPage
 		((CollectionView)sender).SelectedItem = null;
 	}
 
+	private async void Contact_Tapped(object sender, TappedEventArgs e)
+	{
+		var contact = e.Parameter as Models.Contact;
+		if (contact != null)
+		{
+			await Navigation.PushAsync(new ContactDetailsPage(contact));
+		}
+	}
+
 	private async void AddContactButton_Clicked(object sender, EventArgs e)
 	{
 		await Navigation.PushAsync(new AddContactPage());
